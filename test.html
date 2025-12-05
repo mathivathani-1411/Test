@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Form</title>
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            padding: 40px;
+        }
+
+        .container {
+            width: 420px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 26px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,.4);
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 12px;
+            color: #070606;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            background: rgba(255,255,255,0.8);
+            transition: 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            box-shadow: 0 0 10px #fff;
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #0047b3;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            transform: scale(1.03);
+        }
+
+        .error {
+            color: #ff0000;
+            font-size: 13px;
+            margin: 3px 0 0 0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Job Application Form</h2>
+
+        <form id="jobForm">
+
+            <label>Full Name:</label>
+            <input type="text" id="name">
+            <p class="error" id="nameError"></p>
+
+            <label>Email:</label>
+            <input type="text" id="email">
+            <p class="error" id="emailError"></p>
+
+            <label>Phone Number:</label>
+            <input type="text" id="phone">
+
+            <label>Gender:</label>
+            <select id="gender">
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+
+            <label>Position Applying For:</label>
+            <select id="position">
+                <option>Frontend Developer</option>
+                <option>Data Analyst</option>
+                <option>Full Stack Developer</option>
+                <option>Business Analyst</option>
+            </select>
+
+            <label>Upload Resume:</label>
+            <input type="file" id="resume">
+
+            <button type="button" onclick="validateJob()">Submit Application</button>
+
+        </form>
+    </div>
+
+
+<script>
+    function validateJob() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+
+        let nameError = document.getElementById("nameError");
+        let emailError = document.getElementById("emailError");
+
+        nameError.innerHTML = "";
+        emailError.innerHTML = "";
+
+        let valid = true;
+
+        if (name.trim() === "") {
+            nameError.innerHTML = "Name is required";
+            valid = false;
+        }
+
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            emailError.innerHTML = "Enter a valid email address";
+            valid = false;
+        }
+
+        if (valid) {
+            console.log("----- Job Application Submitted -----");
+            console.log("Name:", name);
+            console.log("Email:", email);
+            console.log("Phone:", document.getElementById("phone").value);
+            console.log("Gender:", document.getElementById("gender").value);
+            console.log("Position:", document.getElementById("position").value);
+            console.log("Resume:", document.getElementById("resume").value);
+
+            document.getElementById("jobForm").reset();
+            alert("Application Submitted Successfully!");
+        }
+    }
+</script>
+
+</body>
+</html>
